@@ -12,7 +12,7 @@ every review created in each episode window.
 | `manifest/` | yes (except `pilot_review_ids.txt`) | The plan frozen **before** the pull: episode windows, API settings, pilot review IDs to set aside, the random seed for the 5,000-per-episode cap, the planned pull date (`manifest.json`, readable copy `manifest.md`). `manifest.sha256` is its hash, `pull_report.csv` the per-episode counts after the pull, `raw_files.sha256` the hashes of the raw files. |
 | `code/` | yes | Every script, in the order they run (below), and `requirements.txt`. Python 3.13. |
 | `shared/` | yes | The de-identified dataset: `reviews.csv.gz` (one row per review) and `sample_flow.csv` (counts at each cleaning step). |
-| `docs/` | yes | `codebook.md` (every variable: type, units, range, descriptives, missing data, derivation) and `privacy.md` (how reviewers are protected and why). |
+| `docs/` | yes | `codebook.md` (every variable: type, units, range, descriptives, missing data, derivation), `privacy.md` (how reviewers are protected and why) and `data_access.md` (which fields are public or private, and regulatory scope). |
 | `private/` | **no**, gitignored | Raw API responses with real Steam IDs and full review text, pull progress files, and `salt.txt`, the secret key for the hashes. Never commit or share. |
 
 ## Workflow
@@ -32,7 +32,7 @@ Labels will be added to `shared/` as a separate file keyed on `review_id`.
 ## Reproducing
 
 Steps 4 to 6 can be re-run by anyone who has `private/`. Others can reproduce every
-analysis from `shared/`. The raw pull itself cannot be repeated exactly, because Steam
+planned analysis from `shared/`, because the models use its variables at the resolution given there. The raw pull itself cannot be repeated exactly, because Steam
 reviews are edited, deleted and re-voted over time. The frozen manifest, the pull script
 and the raw-file hashes document exactly how it was made.
 
@@ -54,5 +54,5 @@ models use, and review counts in bins (`docs/privacy.md`). Researchers who need 
 ## Terms and license
 
 Steam data belongs to Valve ([Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms)).
-This repository shares only derived, de-identified variables. Choose a license for the code
-(for example MIT) before publishing.
+This repository shares only derived, de-identified variables. The code is released under the
+MIT License (see `LICENSE`).

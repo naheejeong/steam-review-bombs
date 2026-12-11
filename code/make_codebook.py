@@ -26,7 +26,7 @@ META = {
     "voted_up": ("integer", "binary", "1 = recommended, 0 = not recommended", "Vote at the time of the pull.", "Study population is voted_up = 0."),
     "edited": ("integer", "binary", "1 = edited", "timestamp_updated differs from timestamp_created.", "Excluded from main analyses; added back in a robustness check."),
     "played_again_14d": ("integer", "binary", "1 = played again", "last_played at least 14 days after posting.", "Secondary outcome (robustness)."),
-    "played_again_30d": ("integer", "binary", "1 = played again", "last_played at least 30 days after posting. Coded from last_played for everyone, including reviewers who later refunded (0.2% of the capped negative sample); they are excluded in a robustness check.", "Primary outcome (RQ1, RQ2)."),
+    "played_again_30d": ("integer", "binary", "1 = played again", "last_played at least 30 days after posting. Coded from last_played for everyone, including reviewers who refunded (0.2% of the capped negative sample); they are excluded in a robustness check.", "Primary outcome (RQ1, RQ2)."),
     "played_again_90d": ("integer", "binary", "1 = played again", "last_played at least 90 days after posting.", "Secondary outcome (robustness)."),
     "log_playtime_at_review": ("float", "continuous", "natural log of (1 + hours), rounded to 0.1", "log(1 + playtime_at_review / 60). Given only on this scale, rounded, so it cannot be matched to the hours shown on a public review page. For edited reviews Steam resets playtime at review to playtime at the edit.", "Prior-playtime control, used as is."),
     "playtime_at_review_missing": ("integer", "binary", "1 = missing", "Steam returned no playtime_at_review.", "Exclude from models that control for playtime."),

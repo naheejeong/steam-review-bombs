@@ -81,7 +81,7 @@ Public Steam review pages show each review's date, hours at review, hours on rec
 ### `played_again_30d`
 
 - **Type:** integer; binary. **Units / values:** 1 = played again.
-- **Meaning:** last_played at least 30 days after posting. Coded from last_played for everyone, including reviewers who later refunded (0.2% of the capped negative sample); they are excluded in a robustness check.
+- **Meaning:** last_played at least 30 days after posting. Coded from last_played for everyone, including reviewers who refunded (0.2% of the capped negative sample); they are excluded in a robustness check.
 - **Use:** Primary outcome (RQ1, RQ2).
 - **Descriptives:** share with 1 = 0.784 (51,633 of 65,877). Missing: 0.
 
