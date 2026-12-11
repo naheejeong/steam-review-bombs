@@ -1,40 +1,38 @@
-# Steam review bombs: data and code
+# Thumbs Down, Not Out: Complaint Targets and Continued Play Across 18 Steam Review-Bombing Episodes
 
-Data and code for "Complaint targets and continued play after Steam review bombs".
-Reviews were pulled on 2026-12-10 from Valve's public `IUserReviewsService/GetAppReviews`
-API for 18 review-bomb episodes: English, all purchase types, off-topic reviews included,
-every review created in each episode window.
+A review bomb happens when many players post negative reviews of a game within a few days, often to protest a decision by the company rather than the game itself. Steam can leave such reviews out of a game's score when it judges them off-topic. This study asks whether the players who post them keep playing the game afterward, and whether the answer depends on what they complained about. This repository holds the data and code for the study.
 
-## Folders
+## What the data are
 
-| Folder | Public? | What it holds |
+I collected every English review posted during 18 review bombs on Steam between 2015 and 2026, a total of 467,633 reviews. I downloaded them on December 10, 2026, through Steam's public review interface, which anyone can use without a key. Each review records whether the reviewer recommended the game, how long they had played it, and when they last played it. The study focuses on the 222,133 negative reviews and analyzes a random sample of up to 5,000 per review bomb, 65,877 reviews in total.
+
+## What is in this repository
+
+| Folder | Contents |
+|---|---|
+| `manifest/` | The plan I fixed before downloading any reviews. It lists the 18 review bombs and their dates, the download settings and the random seed for the sample. `manifest.sha256` holds a digital fingerprint (hash) that shows the plan has not changed since. `pull_report.csv` counts the reviews downloaded for each review bomb. |
+| `shared/` | The dataset, with one row per review (`reviews.csv.gz`), and a table that counts the reviews kept at each cleaning step (`sample_flow.csv`). |
+| `docs/` | `codebook.md` explains every variable. `privacy.md` explains how reviewers are protected, and `data_access.md` lists which information is public and which stays private. |
+| `code/` | The Python scripts that built everything here. |
+
+## How the data were made
+
+Six scripts ran in this order.
+
+| Step | Script | What it does |
 |---|---|---|
-| `manifest/` | yes (except `pilot_review_ids.txt`) | The plan frozen **before** the pull: episode windows, API settings, pilot review IDs to set aside, the random seed for the 5,000-per-episode cap, the planned pull date (`manifest.json`, readable copy `manifest.md`). `manifest.sha256` is its hash, `pull_report.csv` the per-episode counts after the pull, `raw_files.sha256` the hashes of the raw files. |
-| `code/` | yes | Every script, in the order they run (below), and `requirements.txt`. Python 3.13. |
-| `shared/` | yes | The de-identified dataset: `reviews.csv.gz` (one row per review) and `sample_flow.csv` (counts at each cleaning step). |
-| `docs/` | yes | `codebook.md` (every variable: type, units, range, descriptives, missing data, derivation), `privacy.md` (how reviewers are protected and why) and `data_access.md` (which fields are public or private, and regulatory scope). |
-| `private/` | **no**, gitignored | Raw API responses with real Steam IDs and full review text, pull progress files, and `salt.txt`, the secret key for the hashes. Never commit or share. |
+| 1 | `make_manifest.py` | Saves the plan before the download. |
+| 2 | `pull_reviews.py` | Downloads the reviews. |
+| 3 | `verify_pull.py` | Checks the download against Steam's own counts. |
+| 4 | `make_shareable.py` | Cleans the reviews, draws the sample and removes identifying details. |
+| 5 | `make_codebook.py` | Writes the codebook. |
+| 6 | `check_shareable.py` | Confirms that no identifying information reaches the public files. |
 
-## Workflow
+The next stages will label what each negative review complains about, using AI language models checked against human coding, and then run the analyses. The labels will be added to `shared/` as a separate file.
 
-| Step | Script | Reads | Writes |
-|---|---|---|---|
-| 1. Freeze the plan | `code/make_manifest.py` | pilot files | `manifest/` |
-| 2. Pull | `code/pull_reviews.py` | `manifest/` | `private/raw/` |
-| 3. Verify the pull | `code/verify_pull.py` | `private/raw/` | `manifest/pull_report.csv` |
-| 4. Clean, cap, de-identify | `code/make_shareable.py` | `private/raw/`, `private/salt.txt` | `shared/` |
-| 5. Codebook | `code/make_codebook.py` | `shared/` | `docs/codebook.md` |
-| 6. Leak test (run before every commit) | `code/check_shareable.py` | `private/raw/`, `shared/` | pass or fail |
+## Reproducing the results
 
-Still to come: complaint-target coding (LLMs, then human validation) and the analyses.
-Labels will be added to `shared/` as a separate file keyed on `review_id`.
-
-## Reproducing
-
-Steps 4 to 6 can be re-run by anyone who has `private/`. Others can reproduce every
-planned analysis from `shared/`, because the models use its variables at the resolution given there. The raw pull itself cannot be repeated exactly, because Steam
-reviews are edited, deleted and re-voted over time. The frozen manifest, the pull script
-and the raw-file hashes document exactly how it was made.
+Anyone can repeat the planned analyses from the files in `shared/`, because the models use exactly the variables shared there. The download itself cannot be repeated exactly, because players edit, delete and re-vote their reviews over time. The plan, the download script and the fingerprints of the raw files show exactly how it was done. Researchers who also hold the private raw files can rebuild the shared files with these commands.
 
 ```
 pip install -r code/requirements.txt
@@ -46,13 +44,8 @@ python check_shareable.py --raw ../private/raw --shared ../shared
 
 ## What is not shared, and why
 
-Review text, dates, exact playtimes, exact review counts, real Steam account IDs and Steam
-review IDs. Steam review pages are public and show these fields, so any of them given exactly
-could lead back to the reviewer's profile. Playtime at review is shared on the log scale the
-models use, and review counts in bins (`docs/privacy.md`). Researchers who need the text can request it from the author.
+Steam review pages are public, so exact details can lead back to the person who wrote a review. For that reason, the shared data leave out the review text, all dates, exact playtimes, exact review counts, and the real Steam account and review IDs. Scrambled codes (salted hashes) that cannot be reversed replace the account and review IDs. Playtime and review counts appear only in rounded form. Researchers who need the review text can request it from the author.
 
 ## Terms and license
 
-Steam data belongs to Valve ([Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms)).
-This repository shares only derived, de-identified variables. The code is released under the
-MIT License (see `LICENSE`).
+Valve owns the Steam data, and this project uses it under the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms). This repository shares only derived, de-identified variables. The code is released under the MIT License (see `LICENSE`).
