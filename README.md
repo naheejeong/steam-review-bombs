@@ -2,11 +2,11 @@
 
 A review bomb happens when many players post negative reviews of a game within a few days, often to protest a decision by the company rather than the game itself. Steam can leave such reviews out of a game's score when it judges them off-topic. This study asks whether the players who post them keep playing the game afterward, and whether the answer depends on what they complained about. This repository holds the data and code for the study.
 
-## What the data are
+## Data Overview
 
 I collected every English review posted during 18 review bombs on Steam between 2015 and 2026, a total of 467,633 reviews. I downloaded them on December 10, 2026, through Steam's public review interface, which anyone can use without a key. Each review records whether the reviewer recommended the game, how long they had played it, and when they last played it. The study focuses on the 222,133 negative reviews and analyzes a random sample of up to 5,000 per review bomb, 65,877 reviews in total.
 
-## What is in this repository
+## Repository Content
 
 | Folder | Contents |
 |---|---|
@@ -15,7 +15,7 @@ I collected every English review posted during 18 review bombs on Steam between 
 | `docs/` | `codebook.md` explains every variable. `privacy.md` explains how reviewers are protected, and `data_access.md` lists which information is public and which stays private. |
 | `code/` | The Python scripts that built everything here. |
 
-## How the data were made
+## How the data were generated
 
 Six scripts ran in this order.
 
@@ -42,7 +42,7 @@ python make_codebook.py --data ../shared/reviews.csv.gz --flow ../shared/sample_
 python check_shareable.py --raw ../private/raw --shared ../shared
 ```
 
-## What is not shared, and why
+## What is left out
 
 Steam review pages are public, so exact details can lead back to the person who wrote a review. For that reason, the shared data leave out the review text, all dates, exact playtimes, exact review counts, and the real Steam account and review IDs. Scrambled codes (salted hashes) that cannot be reversed replace the account and review IDs. Playtime and review counts appear only in rounded form. Researchers who need the review text can request it from the author.
 
