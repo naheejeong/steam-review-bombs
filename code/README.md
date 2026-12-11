@@ -1,20 +1,20 @@
-# Steam review-bomb data: pull code
+# Steam review-bomb data: download code
 
 Shared as data plus scripts. Steam's review data changes over time (edits, deletions,
 vote flips), so the raw files are the record; the scripts show exactly how they were made.
 
 ## Files
 
-- `make_manifest.py`: built the frozen pre-pull manifest in `../manifest/` (episode
-  windows, API parameters, pilot exclusion IDs, cap seed, planned pull date). It refuses
+- `make_manifest.py`: built the frozen pre-download manifest in `../manifest/` (episode
+  windows, API parameters, pilot exclusion IDs, cap seed, planned download date). It refuses
   to run again once `manifest.json` exists. `manifest.sha256` is the hash of that file.
 - `make_shareable.py`, `make_codebook.py`, `check_shareable.py`: build `shared/`, write `docs/codebook.md`, and test for leaks (see the top-level README).
 - `verify_pull.py`: rebuilds per-episode counts and gaps from the raw files into `manifest/pull_report.csv`.
-- `pull_reviews.py`: pulls every English review created in each core episode window
+- `pull_reviews.py`: downloads every English review created in each core episode window
   (positive and negative, all purchase types, off-topic included) from
   `IUserReviewsService/GetAppReviews/v1`. Checks the manifest hash first. Resumable.
 
-## Re-running the pull
+## Re-running the download
 
 ```
 python pull_reviews.py --manifest ../manifest/manifest.json --out ../private/raw

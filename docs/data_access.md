@@ -30,7 +30,7 @@ resolution given there, so every confirmatory analysis can be reproduced from th
 
 - No health (HIPAA) or student (FERPA) records are involved. The data are public Steam
   reviews and their public metadata.
-- Collected through Steam's public review interface without an API key, at polite pacing,
+- Collected through Steam's public review interface without an access key, at polite pacing,
   under the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms). Steam data
   belongs to Valve; this repository shares only derived, de-identified variables.
 - No contact with reviewers. A not-human-subjects determination will be requested from

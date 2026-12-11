@@ -1,13 +1,13 @@
 # Codebook: shared/reviews.csv.gz
 
-Unit of analysis: one review (one reviewer x one episode). Rows: 467,633 (222,133 negative, 245,500 positive) across 18 episodes. Built by `code/make_shareable.py` from the raw pull of 2026-12-10.
+Unit of analysis: one review (one reviewer x one episode). Rows: 467,633 (222,133 negative, 245,500 positive) across 18 episodes. Built by `code/make_shareable.py` from the raw download of 2026-12-10.
 
-Descriptives below are for **negative reviews in the capped sample** (`voted_up == 0 & in_capped_sample == 1`, n = 65,877), the main analysis population before the edited and missing-playtime exclusions. Missing = empty cell.
+Descriptives below are for **negative reviews in the capped sample** (`voted_up == 0 & in_capped_sample == 1`, n = 65,877), the main analysis sample before the edited and missing-playtime exclusions. Missing = empty cell.
 
 ## Missing data rules
 
 - `log_playtime_at_review` is the only variable with expected missingness. Reviews missing it are excluded from models that control for playtime (complete cases); nothing is imputed.
-- All other variables come straight from Steam's response and have no missing values in this pull (counts below).
+- All other variables come straight from Steam's response and have no missing values in this download (counts below).
 - Very large playtimes are kept; the log scale limits their influence.
 
 ## Why some variables are coarse
@@ -60,7 +60,7 @@ Public Steam review pages show each review's date, hours at review, hours on rec
 ### `voted_up`
 
 - **Type:** integer; binary. **Units / values:** 1 = recommended, 0 = not recommended.
-- **Meaning:** Vote at the time of the pull.
+- **Meaning:** Vote at the time of the download.
 - **Use:** Study population is voted_up = 0.
 - **Descriptives:** share with 1 = 0.000 (0 of 65,877). Missing: 0.
 
@@ -109,7 +109,7 @@ Public Steam review pages show each review's date, hours at review, hours on rec
 ### `author_num_reviews_bin`
 
 - **Type:** string; ordinal (5). **Units / values:** 1, 2-5, 6-20, 21-100, 101+.
-- **Meaning:** Reviewer's total number of Steam reviews at the pull, binned.
+- **Meaning:** Reviewer's total number of Steam reviews at the download, binned.
 - **Use:** RQ2 feature (ordinal codes 0 to 4).
 - **Levels (n):** 1 (8,481); 2-5 (20,902); 6-20 (23,462); 21-100 (11,868); 101+ (1,164). Missing: 0.
 
@@ -252,14 +252,14 @@ Rule: complete cases for models that need a variable; nothing is imputed. Only `
 
 - **Played again** (`played_again_30d`, and 14d / 90d): 1 if Steam's last_played is at least 30 (14, 90) days after the review was created; computed from raw timestamps before coarsening.
 - **Complaint target** (added later as a separate label file keyed on `review_id`): from four binary labels (policy, studio or external, gameplay, technical). Non-product only = policy or studio is 1 and gameplay and technical are 0; product only = gameplay or technical is 1 and policy and studio are 0; mixed = at least one from each side; other = all four 0. Dummy-coded with product only as reference: `target_nonproduct`, `target_mixed` (and `target_other`, excluded from H1 and H2). Full rules in the proposal's Appendix A.
-- **Praises the current game** (`praise`, label file): 1 if the review praises the game in the present tense.
+- **Praises the game** (`praise`, label file): 1 if the review praises the game in the present tense.
 - **Review count ordinal code**: for RQ2 recode `author_num_reviews_bin` to `nrev_code` 0 to 4 in the order 1, 2-5, 6-20, 21-100, 101+.
 
 ## Recoding and coarsening decisions
 
 - Duplicated review IDs (79, from overlapping pages) were dropped; one row per review.
 - Pilot reviews (2,156 inside the windows) are flagged (`pilot_review`) and left out of the cap draw; never deleted.
-- 5,000-per-episode cap drawn with the seed frozen in `manifest/manifest.json` before the pull (`in_capped_sample`).
+- 5,000-per-episode cap drawn with the seed frozen in `manifest/manifest.json` before the download (`in_capped_sample`).
 - Refunded reviewers are not recoded; `played_again_*` follows last_played for everyone.
 - To prevent matching rows to public review pages: dates, total and recent playtime, text length and exact review counts removed; playtime at review only as ln(1 + hours) rounded to 0.1; review count binned.
 - Not applicable: skip logic (no survey or questionnaire; every field comes from Steam's API or later text coding).
@@ -267,7 +267,7 @@ Rule: complete cases for models that need a variable; nothing is imputed. Only `
 ## Cutoffs taken from prior work
 
 - 30 days without play as exit (churn) follows game analytics practice (Periáñez et al., 2016; Lee et al., 2019); 14 and 90 days are pre-stated checks.
-- Review-bomb windows follow the study's two-step rule (3 times the 30-day median to start, below 10% of peak or 2 times baseline to end), validated against press-documented bombs; see `manifest/manifest.md`.
+- Review-bomb windows follow the study's two-step rule (3 times the 30-day median to start, below 10% of peak or 2 times baseline to end), validated against press-documented review bombs; see `manifest/manifest.md`.
 
 ## References
 
