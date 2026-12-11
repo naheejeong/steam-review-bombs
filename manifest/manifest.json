@@ -1,0 +1,462 @@
+{
+  "title": "Frozen pre-pull manifest: complaint targets and continued play after Steam review bombs",
+  "frozen_at_utc": "2026-12-10T15:38:21+00:00",
+  "planned_pull": {
+    "start_utc": "2026-12-10",
+    "finish_by_utc": "2026-12-11",
+    "note": "All episodes pulled within about one day so last_played is measured at nearly the same time."
+  },
+  "endpoint": "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/",
+  "request_parameters": {
+    "language": "english",
+    "filter": 1,
+    "review_type": 0,
+    "purchase_type": 1,
+    "filter_offtopic_activity": false,
+    "num_per_page": 100,
+    "cursor": "paged from '*'",
+    "date_range": "timestamp_created within the primary window; window split into 1-day UTC slices, each slice paged to the end",
+    "meaning": "English; every review created in the window, positive and negative (review_type 0 = all); all purchase types (purchase_type 1); off-topic reviews included (filter_offtopic_activity false)"
+  },
+  "pacing": "at least 1.2 s between requests; retry with backoff on errors and HTTP 429",
+  "raw_storage": "gzip JSONL per episode, one line per API page, untouched response plus request parameters and pull time",
+  "episodes": [
+    {
+      "id": "hd2_psn",
+      "appid": 553850,
+      "game": "Helldivers 2",
+      "label": "Helldivers 2, PSN account requirement",
+      "group": "non_product",
+      "type": "Policy, reversed in days",
+      "trigger": "PSN account requirement (May 3 2024), reversed May 5",
+      "window_primary": {
+        "start": "2024-05-03",
+        "end_inclusive": "2024-05-06",
+        "date_range_start_unix": 1714694400,
+        "date_range_end_unix": 1715040000
+      },
+      "window_robustness": {
+        "start": "2024-05-03",
+        "end_inclusive": "2024-05-06"
+      },
+      "english_negatives_estimate_2026_12_10": 72810,
+      "pull": true
+    },
+    {
+      "id": "skyrim_mods",
+      "appid": 72850,
+      "game": "Skyrim",
+      "label": "Skyrim, paid mods",
+      "group": "non_product",
+      "type": "Policy, reversed in days",
+      "trigger": "Paid mods (Apr 23 2015), removed Apr 27",
+      "window_primary": {
+        "start": "2015-04-23",
+        "end_inclusive": "2015-04-27",
+        "date_range_start_unix": 1429747200,
+        "date_range_end_unix": 1430179200
+      },
+      "window_robustness": {
+        "start": "2015-04-23",
+        "end_inclusive": "2015-04-27"
+      },
+      "english_negatives_estimate_2026_12_10": 5394,
+      "pull": true
+    },
+    {
+      "id": "gtav_openiv",
+      "appid": 271590,
+      "game": "GTA V",
+      "label": "GTA V, OpenIV takedown",
+      "group": "non_product",
+      "type": "Policy, reversed in days",
+      "trigger": "Take-Two cease-and-desist to OpenIV mod tool (Jun 2017), walked back ~Jun 23",
+      "window_primary": {
+        "start": "2017-06-13",
+        "end_inclusive": "2017-06-23",
+        "date_range_start_unix": 1497312000,
+        "date_range_end_unix": 1498262400
+      },
+      "window_robustness": {
+        "start": "2017-06-15",
+        "end_inclusive": "2017-06-20"
+      },
+      "english_negatives_estimate_2026_12_10": 25457,
+      "pull": true
+    },
+    {
+      "id": "apex_bp",
+      "appid": 1172470,
+      "game": "Apex Legends",
+      "label": "Apex Legends, battle pass paywall",
+      "group": "non_product",
+      "type": "Policy, reversed in weeks",
+      "trigger": "Battle pass paywall change (Jul 8 2024), reversed ~3 weeks later",
+      "window_primary": {
+        "start": "2024-07-08",
+        "end_inclusive": "2024-08-12",
+        "date_range_start_unix": 1720396800,
+        "date_range_end_unix": 1723507200
+      },
+      "window_robustness": {
+        "start": "2024-07-09",
+        "end_inclusive": "2024-07-29"
+      },
+      "english_negatives_estimate_2026_12_10": 12447,
+      "pull": true
+    },
+    {
+      "id": "gowr_psn",
+      "appid": 2322010,
+      "game": "God of War Ragnarok",
+      "label": "God of War Ragnarok, PSN requirement",
+      "group": "non_product",
+      "type": "Policy, reversed in months",
+      "trigger": "PSN account requirement at PC launch (Sep 2024); lifted only Jan 2025",
+      "window_primary": {
+        "start": "2024-09-19",
+        "end_inclusive": "2024-09-28",
+        "date_range_start_unix": 1726704000,
+        "date_range_end_unix": 1727568000
+      },
+      "window_robustness": {
+        "start": "2024-09-19",
+        "end_inclusive": "2024-09-23"
+      },
+      "english_negatives_estimate_2026_12_10": 670,
+      "pull": true
+    },
+    {
+      "id": "wt_economy",
+      "appid": 236390,
+      "game": "War Thunder",
+      "label": "War Thunder, economy update",
+      "group": "non_product",
+      "type": "Policy, partly reversed",
+      "trigger": "Economy/grind changes in May 2023 update; partial roadmap concessions",
+      "window_primary": {
+        "start": "2023-05-17",
+        "end_inclusive": "2023-05-27",
+        "date_range_start_unix": 1684281600,
+        "date_range_end_unix": 1685232000
+      },
+      "window_robustness": {
+        "start": "2023-05-17",
+        "end_inclusive": "2023-05-25"
+      },
+      "english_negatives_estimate_2026_12_10": 37480,
+      "pull": true
+    },
+    {
+      "id": "tww3_dlc",
+      "appid": 1142710,
+      "game": "Total War: Warhammer III",
+      "label": "Total War: Warhammer III, DLC pricing",
+      "group": "non_product",
+      "type": "Policy, partly reversed",
+      "trigger": "Shadows of Change DLC price/content (Aug 2023)",
+      "window_primary": {
+        "start": "2023-08-08",
+        "end_inclusive": "2023-09-03",
+        "date_range_start_unix": 1691452800,
+        "date_range_end_unix": 1693785600
+      },
+      "window_robustness": {
+        "start": "2023-08-11",
+        "end_inclusive": "2023-09-01"
+      },
+      "english_negatives_estimate_2026_12_10": 3816,
+      "pull": true
+    },
+    {
+      "id": "payday2_mtx",
+      "appid": 218620,
+      "game": "PAYDAY 2",
+      "label": "PAYDAY 2, paid stat-boosting items",
+      "group": "non_product",
+      "type": "Policy, reversed after a year",
+      "trigger": "Paid stat-boosting skins/safes (Oct 2015), reversed only 2016",
+      "window_primary": {
+        "start": "2015-10-15",
+        "end_inclusive": "2015-10-27",
+        "date_range_start_unix": 1444867200,
+        "date_range_end_unix": 1445990400
+      },
+      "window_robustness": {
+        "start": "2015-10-15",
+        "end_inclusive": "2015-10-20"
+      },
+      "english_negatives_estimate_2026_12_10": 9859,
+      "pull": true
+    },
+    {
+      "id": "vrchat_eac",
+      "appid": 438100,
+      "game": "VRChat",
+      "label": "VRChat, anti-cheat ends client mods",
+      "group": "non_product",
+      "type": "Policy, not reversed",
+      "trigger": "Easy Anti-Cheat ends client mods (Jul 2022), not reversed",
+      "window_primary": {
+        "start": "2022-07-25",
+        "end_inclusive": "2022-08-01",
+        "date_range_start_unix": 1658707200,
+        "date_range_end_unix": 1659398400
+      },
+      "window_robustness": {
+        "start": "2022-07-25",
+        "end_inclusive": "2022-07-28"
+      },
+      "english_negatives_estimate_2026_12_10": 15347,
+      "pull": true
+    },
+    {
+      "id": "bluearchive_pity",
+      "appid": 3557620,
+      "game": "Blue Archive",
+      "label": "Blue Archive, gacha pity change",
+      "group": "non_product",
+      "type": "Policy, not reversed",
+      "trigger": "Gacha pity system change (Jul 2026); exec apology",
+      "window_primary": {
+        "start": "2026-07-26",
+        "end_inclusive": "2026-07-30",
+        "date_range_start_unix": 1785024000,
+        "date_range_end_unix": 1785456000
+      },
+      "window_robustness": {
+        "start": "2026-07-26",
+        "end_inclusive": "2026-07-29"
+      },
+      "english_negatives_estimate_2026_12_10": 2228,
+      "pull": true
+    },
+    {
+      "id": "bl2_epic",
+      "appid": 49520,
+      "game": "Borderlands 2",
+      "label": "Borderlands 2, sequel's Epic exclusivity",
+      "group": "non_product",
+      "type": "Studio or external",
+      "trigger": "BL3 Epic Games Store exclusivity (Apr 3 2019); Valve-flagged",
+      "window_primary": {
+        "start": "2019-04-03",
+        "end_inclusive": "2019-04-10",
+        "date_range_start_unix": 1554249600,
+        "date_range_end_unix": 1554940800
+      },
+      "window_robustness": {
+        "start": "2019-04-03",
+        "end_inclusive": "2019-04-09"
+      },
+      "english_negatives_estimate_2026_12_10": 1800,
+      "pull": true
+    },
+    {
+      "id": "rl_epic",
+      "appid": 252950,
+      "game": "Rocket League",
+      "label": "Rocket League, Epic acquires the studio",
+      "group": "non_product",
+      "type": "Studio or external",
+      "trigger": "Epic Games acquires Psyonix (May 1 2019)",
+      "window_primary": {
+        "start": "2019-05-01",
+        "end_inclusive": "2019-05-05",
+        "date_range_start_unix": 1556668800,
+        "date_range_end_unix": 1557100800
+      },
+      "window_robustness": {
+        "start": "2019-05-01",
+        "end_inclusive": "2019-05-04"
+      },
+      "english_negatives_estimate_2026_12_10": 2742,
+      "pull": true
+    },
+    {
+      "id": "tf2_bots",
+      "appid": 440,
+      "game": "Team Fortress 2",
+      "label": "Team Fortress 2, #FixTF2 protest",
+      "group": "non_product",
+      "type": "Studio or external",
+      "trigger": "#FixTF2 protest of Valve neglect / bot crisis (Jun 2024)",
+      "window_primary": {
+        "start": "2024-06-01",
+        "end_inclusive": "2024-06-10",
+        "date_range_start_unix": 1717200000,
+        "date_range_end_unix": 1718064000
+      },
+      "window_robustness": {
+        "start": "2024-06-03",
+        "end_inclusive": "2024-06-07"
+      },
+      "english_negatives_estimate_2026_12_10": 15300,
+      "pull": true
+    },
+    {
+      "id": "partyanimals_ai",
+      "appid": 1260320,
+      "game": "Party Animals",
+      "label": "Party Animals, studio AI-video contest",
+      "group": "non_product",
+      "type": "Studio or external",
+      "trigger": "Studio AI-video contest (May 2026)",
+      "window_primary": {
+        "start": "2026-05-13",
+        "end_inclusive": "2026-05-15",
+        "date_range_start_unix": 1778630400,
+        "date_range_end_unix": 1778889600
+      },
+      "window_robustness": {
+        "start": "2026-05-13",
+        "end_inclusive": "2026-05-15"
+      },
+      "english_negatives_estimate_2026_12_10": 1668,
+      "pull": true
+    },
+    {
+      "id": "hd2_nerfs",
+      "appid": 553850,
+      "game": "Helldivers 2",
+      "label": "Helldivers 2, weapon balance changes",
+      "group": "product",
+      "type": "Product",
+      "trigger": "Weapon balance nerfs (Aug 6 2024 patch)",
+      "window_primary": {
+        "start": "2024-08-06",
+        "end_inclusive": "2024-08-24",
+        "date_range_start_unix": 1722902400,
+        "date_range_end_unix": 1724544000
+      },
+      "window_robustness": {
+        "start": "2024-08-06",
+        "end_inclusive": "2024-08-15"
+      },
+      "english_negatives_estimate_2026_12_10": 3619,
+      "pull": true
+    },
+    {
+      "id": "poe2_02",
+      "appid": 2694490,
+      "game": "Path of Exile 2",
+      "label": "Path of Exile 2, 0.2 balance update",
+      "group": "product",
+      "type": "Product",
+      "trigger": "0.2 Dawn of the Hunt nerfs (Apr 4 2025)",
+      "window_primary": {
+        "start": "2025-04-04",
+        "end_inclusive": "2025-04-22",
+        "date_range_start_unix": 1743724800,
+        "date_range_end_unix": 1745366400
+      },
+      "window_robustness": {
+        "start": "2025-04-04",
+        "end_inclusive": "2025-04-13"
+      },
+      "english_negatives_estimate_2026_12_10": 5776,
+      "pull": true
+    },
+    {
+      "id": "ror2_sots",
+      "appid": 632360,
+      "game": "Risk of Rain 2",
+      "label": "Risk of Rain 2, Seekers of the Storm update",
+      "group": "product",
+      "type": "Product",
+      "trigger": "Seekers of the Storm DLC/update broke base game (Aug 27 2024)",
+      "window_primary": {
+        "start": "2024-08-27",
+        "end_inclusive": "2024-09-05",
+        "date_range_start_unix": 1724716800,
+        "date_range_end_unix": 1725580800
+      },
+      "window_robustness": {
+        "start": "2024-08-27",
+        "end_inclusive": "2024-09-03"
+      },
+      "english_negatives_estimate_2026_12_10": 1988,
+      "pull": true
+    },
+    {
+      "id": "hunt_1896",
+      "appid": 594650,
+      "game": "Hunt: Showdown 1896",
+      "label": "Hunt: Showdown 1896, engine update",
+      "group": "product",
+      "type": "Product",
+      "trigger": "1896 engine update performance/UI (Aug 15 2024)",
+      "window_primary": {
+        "start": "2024-08-15",
+        "end_inclusive": "2024-08-25",
+        "date_range_start_unix": 1723680000,
+        "date_range_end_unix": 1724630400
+      },
+      "window_robustness": {
+        "start": "2024-08-15",
+        "end_inclusive": "2024-08-19"
+      },
+      "english_negatives_estimate_2026_12_10": 3769,
+      "pull": true
+    },
+    {
+      "id": "dd2_mtx",
+      "appid": 2054970,
+      "game": "Dragon's Dogma 2",
+      "label": "Dragon's Dogma 2, launch MTX and performance",
+      "group": "reserve",
+      "type": "Reserve (mixed launch)",
+      "trigger": "Launch MTX + performance (Mar 22 2024); reserve/mixed",
+      "window_primary": {
+        "start": "2024-03-22",
+        "end_inclusive": "2024-03-26",
+        "date_range_start_unix": 1711065600,
+        "date_range_end_unix": 1711497600
+      },
+      "window_robustness": {
+        "start": "2024-03-22",
+        "end_inclusive": "2024-03-24"
+      },
+      "english_negatives_estimate_2026_12_10": 10193,
+      "pull": false
+    },
+    {
+      "id": "dbd_2026",
+      "appid": 381210,
+      "game": "Dead by Daylight",
+      "label": "Dead by Daylight, TheBurntPeanut DLC fallout",
+      "group": "reserve",
+      "type": "Reserve (studio or external)",
+      "trigger": "TheBurntPeanut DLC fallout (Nov 2026); Valve-flagged; exit window too short, reserve",
+      "window_primary": {
+        "start": "2026-11-01",
+        "end_inclusive": "2026-11-05",
+        "date_range_start_unix": 1793491200,
+        "date_range_end_unix": 1793923200
+      },
+      "window_robustness": {
+        "start": "2026-11-02",
+        "end_inclusive": "2026-11-04"
+      },
+      "english_negatives_estimate_2026_12_10": 2929,
+      "pull": false
+    }
+  ],
+  "pilot_exclusion": {
+    "file": "pilot_review_ids.txt",
+    "sha256": "c0793c16cfed725cfa42dc23b56b8902aa690407dd9abecc4c948bb2f1a7f6a8",
+    "n_pilot_reviews": 5117,
+    "n_extra_pilot_positives": 100,
+    "rule": "The 5,117 pilot reviews (sample.json + sample2.json) are flagged and excluded from the confirmatory tests of H1 and H2 by recommendationid, then added back in a sensitivity check. The 100 extra Helldivers 2 positives (hd2_pos_created_may4.json) are listed for completeness; they are not in the negative population."
+  },
+  "cap": {
+    "per_episode": 5000,
+    "method": "For each episode with more than 5,000 eligible reviews: eligible = negative at pull (voted_up false), duplicates and pilot IDs removed. Sort eligible recommendationids as integers and draw numpy.random.default_rng(seed + episode index in this list, from 0).choice(ids, 5000, replace=False). Episodes with 5,000 or fewer keep all.",
+    "seed": 792359188
+  },
+  "out_of_scope_for_pull": "No cleaning, deduplication, hashing of IDs, capping or labeling happens in the pull step. Those run later on copies of the raw files.",
+  "sources": {
+    "study_design": "https://claude.ai/artifact/Y4CUTpazXDqib2Z8t8ZeGG",
+    "methods_proposal": "https://claude.ai/artifact/VjjZUYnvbTZqu4X8oaK4xY"
+  }
+}
