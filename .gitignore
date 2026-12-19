@@ -1,0 +1,7 @@
+# Never commit: raw API responses (real Steam IDs, full review text), pull state,
+# and the secret salt used to hash IDs.
+private/
+
+# Real Steam review IDs of the pilot reviews. Its SHA-256 is recorded in manifest.json,
+# so anyone given the file privately can check it against that hash.
+manifest/pilot_review_ids.txt
